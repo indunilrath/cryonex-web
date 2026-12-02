@@ -3,7 +3,7 @@
  * Before launch, replace CONTACT_EMAIL and the visible contact placeholders
  * in index.html with the official business contact details.
  */
-const CONTACT_EMAIL = ""; // Example: hello@yourdomain.com
+const CONTACT_EMAIL = "contact.indunilrathnayake@gmail.com"; // Example: hello@yourdomain.com
 
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.primary-nav');
