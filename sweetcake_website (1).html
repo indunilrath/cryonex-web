@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f4">
+<title>SweetCAKE | Made with Love</title>
+<style>
+:root{--ink:#38252b;--muted:#806d72;--pink:#e96f91;--pink2:#f8c6d2;--cream:#fff8f4;--rose:#fff0f3;--gold:#c99a58;--white:#fff;--shadow:0 18px 50px rgba(92,48,62,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}.topbar{background:#442c34;color:#fff;text-align:center;padding:8px 12px;font-size:.82rem;letter-spacing:.08em}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-family:Georgia,serif;font-size:1.8rem;font-weight:700;letter-spacing:-.06em}.brand span{color:var(--pink)}.navlinks{display:flex;gap:26px;color:#6d5960;font-size:.92rem}.navlinks a:hover{color:var(--pink)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border:0;border-radius:999px;background:var(--pink);color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #e96f9138;transition:.2s}.btn:hover{transform:translateY(-2px);background:#d9577d}.btn.outline{background:transparent;color:var(--ink);border:1px solid #e7cbd2;box-shadow:none}.hero{padding:56px 0 72px;background:radial-gradient(circle at 82% 25%,#ffe2e8 0,transparent 28%),linear-gradient(135deg,#fff8f4,#fff0f3);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:45px}.eyebrow{color:#c46b82;text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:800}.hero h1{font:clamp(3rem,6vw,5.2rem)/1.02 Georgia,serif;margin:16px 0;color:#432b34;letter-spacing:-.045em}.hero h1 em{color:var(--pink);font-weight:400}.hero p{color:var(--muted);max-width:490px;font-size:1.05rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.hero-art{position:relative;min-height:390px;display:grid;place-items:center}.cake-photo{width:min(100%,500px);height:390px;border-radius:48% 48% 30px 30px;object-fit:cover;box-shadow:var(--shadow);background:linear-gradient(145deg,#f7cbd5,#fce9d9);display:grid;place-items:center;overflow:hidden}.cake-photo img{width:100%;height:100%;object-fit:cover}.cake-photo .placeholder{font:2rem Georgia,serif;color:#9c6473;text-align:center;padding:35px}.float-note{position:absolute;bottom:25px;left:-8px;background:white;padding:14px 19px;border-radius:18px;box-shadow:var(--shadow);font-size:.9rem}.float-note b{display:block;color:var(--pink)}section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.section-head h2{font:clamp(2.1rem,4vw,3rem)/1.1 Georgia,serif;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}.cat{background:#fff;border:1px solid #f4e3e7;border-radius:20px;padding:22px 12px;text-align:center;transition:.2s}.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.cat .emoji{font-size:2rem}.cat b{display:block;margin-top:8px;font-size:.95rem}.catalog{background:#fff}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{border:1px solid #f2e3e6;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 25px #5c30320a}.product-art{height:205px;display:grid;place-items:center;font-size:4.6rem;background:linear-gradient(135deg,#ffe3e9,#fff0dc)}.product:nth-child(2) .product-art{background:linear-gradient(135deg,#f0d5c8,#f9e9dc)}.product:nth-child(3) .product-art{background:linear-gradient(135deg,#f7dce8,#e8dff5)}.product-info{padding:19px}.product-info h3{margin:0 0 5px;font:1.35rem Georgia,serif}.product-info p{margin:0;color:var(--muted);font-size:.9rem}.price{color:#c85f7e;font-weight:800;margin-top:12px}.order{background:linear-gradient(135deg,#fff1f4,#fffaf5)}.order-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}.panel{background:#fff;border:1px solid #f2e2e6;border-radius:25px;padding:28px;box-shadow:var(--shadow)}.panel h3{font:1.7rem Georgia,serif;margin:0 0 18px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.85rem;font-weight:700;color:#69545c}.field input,.field select,.field textarea{width:100%;border:1px solid #ead8dd;border-radius:12px;padding:12px 13px;background:#fffdfd;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e96f911a}.field textarea{min-height:90px;resize:vertical}.checkline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.9rem;margin:16px 0}.checkline input{accent-color:var(--pink);width:17px;height:17px}.summary{background:#fff8f4;border-radius:18px;padding:20px;margin:20px 0}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--muted);font-size:.94rem}.summary-row.total{border-top:1px solid #ead8dd;margin-top:8px;padding-top:15px;color:var(--ink);font-size:1.15rem;font-weight:800}.hint{color:#907c82;font-size:.78rem;margin-top:12px}.fullbtn{width:100%}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:25px;background:white;border-radius:20px;border:1px solid #f3e5e8}.feature .emoji{font-size:1.8rem}.feature h3{font:1.25rem Georgia,serif;margin:10px 0 5px}.feature p{color:var(--muted);font-size:.9rem;margin:0}.gallery{background:#fff}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.gallery-tile{height:190px;border-radius:18px;background:linear-gradient(135deg,#f7d6df,#fff0d9);display:grid;place-items:center;font-size:3.5rem}.gallery-tile:nth-child(2){background:linear-gradient(135deg,#e9d8cd,#fff0e5)}.gallery-tile:nth-child(3){background:linear-gradient(135deg,#e7dff5,#ffe4ec)}.gallery-tile:nth-child(4){background:linear-gradient(135deg,#f9e0bd,#fff2df)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-card{background:#fff;border-radius:22px;padding:28px;border:1px solid #f0e0e4}.contact-card h3{font:1.6rem Georgia,serif;margin:0 0 12px}.contact-card p{color:var(--muted)}footer{background:#442c34;color:#f9e9ed;padding:35px 0;text-align:center}footer .brand{color:#fff}footer p{font-size:.85rem;color:#d6bdc5}.wa-float{position:fixed;right:20px;bottom:20px;background:#25a765;color:white;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:0 10px 30px #184a3233;z-index:5}.small{font-size:.82rem;color:var(--muted)}
+@media(max-width:850px){.navlinks{display:none}.hero-grid,.order-grid,.contact-grid{grid-template-columns:1fr}.hero{padding-top:35px}.hero-art{min-height:300px}.cake-photo{height:300px}.categories{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){section{padding:55px 0}.hero h1{font-size:3.1rem}.categories{grid-template-columns:repeat(2,1fr)}.product-grid,.features,.gallery-grid{grid-template-columns:1fr 1fr}.product-art{height:155px}.panel{padding:20px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.gallery-tile{height:145px}.float-note{left:0;bottom:5px}.wa-float{right:12px;bottom:12px}.nav{height:68px}}
+</style>
+</head>
+<body>
+<div class="topbar">FRESHLY BAKED • MADE WITH LOVE • MADE FOR YOUR MOMENTS</div>
+<header class="wrap nav">
+  <a class="brand" href="#">Sweet<span>CAKE</span>.</a>
+  <nav class="navlinks"><a href="#home">Home</a><a href="#cakes">Our Cakes</a><a href="#order">Order</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#order">Order a Cake <span>↗</span></a>
+</header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+ <div><div class="eyebrow">A little sweetness goes a long way</div><h1>Every cake tells <em>a sweet story.</em></h1><p>Beautifully made cakes for birthdays, celebrations and all the little moments worth remembering. Choose your favourite and let us make it special.</p><div class="actions"><a class="btn" href="#order">Start Your Order ↗</a><a class="btn outline" href="#cakes">Explore Cakes</a></div></div>
+ <div class="hero-art"><div class="cake-photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Beautiful celebration cake" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">A sweet moment<br>starts here ♡</div></div><div class="float-note">Baked fresh, just for you <b>♡ Sweet moments</b></div></div>
+</div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">Find your favourite</div><h2>Something for every celebration</h2><p>From intimate treats to centrepiece cakes, there's a little sweetness for every occasion.</p></div><div class="categories">
+<div class="cat"><div class="emoji">🎂</div><b>Birthday Cakes</b></div><div class="cat"><div class="emoji">💍</div><b>Wedding Cakes</b></div><div class="cat"><div class="emoji">🧁</div><b>Cupcakes</b></div><div class="cat"><div class="emoji">🍰</div><b>Bento Cakes</b></div><div class="cat"><div class="emoji">✨</div><b>Custom Cakes</b></div>
+</div></div></section>
+<section class="catalog" id="cakes"><div class="wrap"><div class="section-head"><div class="eyebrow">Made to delight</div><h2>Our cake collection</h2><p>Choose a style that suits your moment. Custom designs are welcome.</p></div><div class="product-grid">
+<article class="product"><div class="product-art">🎂</div><div class="product-info"><h3>Classic Celebration</h3><p>A timeless cake for birthdays and happy milestones.</p><div class="price">From Rs. 1,500</div></div></article>
+<article class="product"><div class="product-art">🍫</div><div class="product-info"><h3>Chocolate Delight</h3><p>Rich chocolate flavour for the chocolate lovers.</p><div class="price">From Rs. 1,750</div></div></article>
+<article class="product"><div class="product-art">🌸</div><div class="product-info"><h3>Custom Floral Cake</h3><p>A personalised design made for your special day.</p><div class="price">Request a quote</div></div></article>
+</div></div></section>
+<section class="order" id="order"><div class="wrap"><div class="section-head"><div class="eyebrow">Let's make it special</div><h2>Build your perfect cake</h2><p>Select your options and get an instant price estimate. Your order details will be prepared for WhatsApp.</p></div>
+<div class="order-grid"><div class="panel"><h3>Your cake details</h3><div class="field-grid">
+<div class="field"><label for="weight">Cake weight</label><select id="weight"><option value="1">1.0 kg</option><option value="1.5">1.5 kg</option><option value="2">2.0 kg</option><option value="3">3.0 kg</option></select></div>
+<div class="field"><label for="flavour">Flavour</label><select id="flavour"><option value="vanilla">Vanilla</option><option value="chocolate">Chocolate</option></select></div>
+<div class="field full"><label for="date">Required date</label><input type="date" id="date"></div>
+<div class="field full"><label for="message">Cake message / design notes</label><textarea id="message" placeholder="Tell us the message, colours or design you have in mind..."></textarea></div>
+<div class="field"><label for="name">Your name</label><input id="name" placeholder="Full name"></div>
+<div class="field"><label for="phone">Contact number</label><input id="phone" type="tel" placeholder="07X XXX XXXX"></div>
+</div><label class="checkline"><input type="checkbox" id="icing"> Add icing / decoration (+ Rs. 400 per kg)</label>
+<div class="field"><label for="fulfilment">Receive your order</label><select id="fulfilment"><option value="Shop pickup">Shop pickup</option><option value="Delivery">Delivery</option></select></div>
+<div class="field" id="deliveryField" style="display:none;margin-top:14px"><label for="address">Delivery address / area</label><input id="address" placeholder="Your delivery location"></div>
+</div>
+<div class="panel"><h3>Your price estimate</h3><div class="summary">
+<div class="summary-row"><span>Selected cake</span><b id="cakeLabel">1.0 kg Vanilla</b></div><div class="summary-row"><span>Base price</span><b id="basePrice">Rs. 1,500</b></div><div class="summary-row"><span>Icing / decoration</span><b id="icingPrice">Rs. 0</b></div><div class="summary-row total"><span>Estimated total</span><strong id="totalPrice">Rs. 1,500</strong></div>
+</div><p class="small">Delivery charges, if applicable, will be confirmed by the shop. Final order confirmation is subject to availability and design requirements.</p><button class="btn fullbtn" id="whatsappOrder">Send Order via WhatsApp ↗</button><p class="hint">WhatsApp opens with your order details ready to send. Please confirm availability and final charges with us.</p></div></div>
+</div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div class="eyebrow">A little about us</div><h2>Baked with care, shared with love</h2><p>At SweetCAKE, we believe every celebration deserves something delicious and memorable.</p></div><div class="features">
+<div class="feature"><div class="emoji">🥣</div><h3>Freshly prepared</h3><p>We aim to prepare every order fresh, with care and attention to detail.</p></div>
+<div class="feature"><div class="emoji">💗</div><h3>Made for your moment</h3><p>Personalised messages and design ideas to make your cake feel special.</p></div>
+<div class="feature"><div class="emoji">✨</div><h3>Quality matters</h3><p>Thoughtful preparation and careful presentation for every celebration.</p></div>
+</div></div></section>
+<section class="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">A taste of sweetness</div><h2>Our inspiration gallery</h2><p>Replace these sample visuals with photos of your own cakes for the best results.</p></div><div class="gallery-grid"><div class="gallery-tile">🍓</div><div class="gallery-tile">🍫</div><div class="gallery-tile">🌷</div><div class="gallery-tile">🧁</div></div></div></section>
+<section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">We'd love to hear from you</div><h2>Let's talk cake</h2><p>Have a question or a special request? Get in touch and we'll help you plan something lovely.</p></div><div class="contact-grid">
+<div class="contact-card"><h3>Contact SweetCAKE</h3><p>📞 <span id="displayPhone">Add your shop phone number</span></p><p>📍 Add your shop address here</p><p>🕒 Add your opening hours here</p><a class="btn" href="#order">Place an Order</a></div>
+<div class="contact-card"><h3>Delivery & collection</h3><p>Choose shop pickup or request delivery when placing your order. Delivery areas, availability and charges can be confirmed directly with the shop.</p><p class="small">For custom cakes, please order in advance. Minimum notice period to be confirmed by the shop.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div class="brand">Sweet<span>CAKE</span>.</div><p>Made with love for your sweetest moments.</p><p>© <span id="year"></span> SweetCAKE. All rights reserved.</p></div></footer>
+<a class="wa-float" href="#order" aria-label="Order on WhatsApp">WhatsApp Order ↗</a>
+<script>
+// IMPORTANT: Replace this with your WhatsApp number in international format, digits only.
+// Example for Sri Lanka: 94771234567 (do not include +, spaces or dashes).
+const WHATSAPP_NUMBER = "947XXXXXXXX";
+const prices = {
+  "1":   {vanilla:1500, chocolate:1750},
+  "1.5": {vanilla:2250, chocolate:2625},
+  "2":   {vanilla:2950, chocolate:3450},
+  "3":   {vanilla:4300, chocolate:5050}
+};
+const $ = id => document.getElementById(id);
+const money = n => "Rs. " + Math.round(n).toLocaleString("en-LK");
+function calculate(){
+  const w=$("weight").value, f=$("flavour").value, icing=$("icing").checked;
+  const base=prices[w][f], extra=icing ? Number(w)*400 : 0, total=base+extra;
+  $("cakeLabel").textContent=`${Number(w).toFixed(1)} kg ${f[0].toUpperCase()+f.slice(1)}`;
+  $("basePrice").textContent=money(base); $("icingPrice").textContent=money(extra); $("totalPrice").textContent=money(total);
+}
+["weight","flavour","icing"].forEach(id=>$(id).addEventListener("change",calculate));
+$("fulfilment").addEventListener("change",()=>{$("deliveryField").style.display=$("fulfilment").value==="Delivery"?"block":"none"});
+$("whatsappOrder").addEventListener("click",()=>{
+  if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER) || WHATSAPP_NUMBER.includes("X")){
+    alert("Please add your SweetCAKE WhatsApp number in the HTML file first. Find WHATSAPP_NUMBER near the bottom of the file.");
+    return;
+  }
+  const w=$("weight").value, f=$("flavour").value, icing=$("icing").checked;
+  const base=prices[w][f], extra=icing?Number(w)*400:0;
+  const lines=[
+    "Hello SweetCAKE! I would like to place an order.",
+    "",`Cake: ${Number(w).toFixed(1)} kg ${f}`,
+    `Icing / decoration: ${icing?"Yes":"No"}`,
+    `Estimated cake price: ${money(base+extra)}`,
+    `Required date: ${$("date").value||"Not specified"}`,
+    `Collection: ${$("fulfilment").value}`,
+    $("fulfilment").value==="Delivery"?`Delivery area: ${$("address").value||"To be confirmed"}`:"",
+    `Name: ${$("name").value||"Not provided"}`,
+    `Contact: ${$("phone").value||"Not provided"}`,
+    `Message / design: ${$("message").value||"Not specified"}`,
+    "", "Please confirm availability and final charges. Thank you!"
+  ].filter(Boolean);
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank","noopener");
+});
+$("year").textContent=new Date().getFullYear();
+const today=new Date(); $("date").min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+calculate();
+</script>
+</body>
+</html>
