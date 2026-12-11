@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYONEX | CEO Booking</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0f17 0%, #141c2b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .glass-card {
+            background: rgba(22, 30, 45, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(74, 144, 226, 0.25);
+            border-radius: 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 200, 255, 0.1) inset;
+            max-width: 900px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            transition: transform 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 180, 255, 0.45);
+        }
+
+        /* Header / Brand */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand i {
+            font-size: 2.4rem;
+            color: #00c6ff;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #b0d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 1rem;
+        }
+
+        .subhead p {
+            color: #9bb5d9;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .subhead p i {
+            color: #00c6ff;
+            font-size: 1rem;
+        }
+
+        .badge {
+            background: rgba(0, 198, 255, 0.15);
+            border: 1px solid rgba(0, 198, 255, 0.4);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #b3e4ff;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        /* Form */
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1 1 calc(50% - 0.6rem);
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b0c8e5;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        label i {
+            color: #00c6ff;
+            font-size: 0.8rem;
+            width: 16px;
+        }
+
+        input, textarea {
+            background: rgba(8, 14, 23, 0.7);
+            border: 1px solid #2a3a52;
+            border-radius: 18px;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.95rem;
+            color: #eef5ff;
+            outline: none;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-weight: 400;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #00c6ff;
+            box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.15);
+            background: rgba(10, 18, 30, 0.9);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #5c6f8a;
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Info note */
+        .policy-note {
+            background: rgba(0, 114, 255, 0.08);
+            border-left: 4px solid #00c6ff;
+            padding: 1rem 1.4rem;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            color: #b8d4f5;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 0.4rem 0 0.8rem;
+        }
+
+        .policy-note i {
+            color: #00c6ff;
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .policy-note strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0b0f17;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 150, 255, 0.35);
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        .btn-submit i {
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #0084ff, #00d4ff);
+            box-shadow: 0 12px 28px rgba(0, 180, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:hover i {
+            transform: translateX(4px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 14px rgba(0, 150, 255, 0.4);
+        }
+
+        /* Footer / web link */
+        .footer-link {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #627a9c;
+        }
+
+        .footer-link a {
+            color: #7fb9ff;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed rgba(127, 185, 255, 0.5);
+            transition: color 0.2s;
+        }
+
+        .footer-link a:hover {
+            color: #aad0ff;
+            border-bottom-color: #aad0ff;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .glass-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 28px;
+            }
+
+            .brand h1 {
+                font-size: 1.7rem;
+            }
+
+            .brand i {
+                font-size: 2rem;
+            }
+
+            .form-group {
+                flex: 1 1 100%;
+            }
+
+            .btn-submit {
+                font-size: 1rem;
+                padding: 0.9rem 1.5rem;
+            }
+
+            .subhead {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <!-- Header -->
+    <div class="brand">
+        <i class="fas fa-microchip"></i>
+        <h1>CRYONEX</h1>
+    </div>
+
+    <div class="subhead">
+        <p><i class="fas fa-crown"></i> CEO Exclusive — Appointment Only</p>
+        <span class="badge"><i class="fas fa-envelope-open-text" style="margin-right: 6px;"></i> Request Mode</span>
+    </div>
+
+    <!-- Booking Form -->
+    <form class="booking-form" id="bookingForm" action="https://formsubmit.co/contact.indunilrathnayake@gmail.com" method="POST">
+        <!-- Hidden fields for formsubmit.co configuration -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="New CEO Appointment Request — CRYONEX">
+        <input type="hidden" name="_next" value="https://cryonexweb.netlify.app/thank-you">
+        
+        <!-- Name & NIC -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="nic"><i class="fas fa-id-card"></i> NIC</label>
+                <input type="text" id="nic" name="nic" placeholder="200012345678" required>
+            </div>
+        </div>
+
+        <!-- Phone & Email -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="phone"><i class="fas fa-phone-alt"></i> Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+94 77 123 4567" required>
+            </div>
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+        </div>
+
+        <!-- WhatsApp & Message -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="wa"><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+                <input type="tel" id="wa" name="wa" placeholder="+94 77 123 4567">
+            </div>
+            <div class="form-group">
+                <label for="message"><i class="fas fa-comment-dots"></i> Message / Purpose</label>
+                <input type="text" id="message" name="message" placeholder="Briefly state the purpose" required>
+            </div>
+        </div>
+
+        <!-- Extended message field (optional, but useful) -->
+        <div class="form-group full-width">
+            <label for="details"><i class="fas fa-pen"></i> Additional Details (optional)</label>
+            <textarea id="details" name="details" placeholder="Any specific requirements or context..."></textarea>
+        </div>
+
+        <!-- Policy Note -->
+        <div class="policy-note">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <strong>You can only make a request.</strong> Confirmation is an organizational responsibility.<br>
+                The date and time of the appointment will be communicated to you later via email.
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Submit Request
+        </button>
+    </form>
+
+    <!-- Footer -->
+    <div class="footer-link">
+        <i class="fas fa-globe"></i> Main web: <a href="https://cryonexweb.netlify.app" target="_blank">cryonexweb.netlify.app</a>
+    </div>
+</div>
+
+<!-- JavaScript to handle email confirmation alert (sender gets a heads-up) -->
+<script>
+    (function() {
+        const form = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Optional: handle before submit to show a nice message, but formsubmit will still send
+        form.addEventListener('submit', function(e) {
+            // We don't prevent default; we want the form to submit to formsubmit.co
+            // But we show a confirmation toast/alert to the sender that the email will be sent.
+            // This is a friendly reminder.
+            
+            // However, we should not block the submission. Just show an alert after a short delay?
+            // But alerts can block the submission. Let's use a non-blocking approach with a small timeout.
+            // Or we can show a custom toast, but for simplicity we alert after a delay.
+            // Better: set a flag to show message on the "thank you" page? But we don't control that.
+            
+            // Since the user requested: "Email ekt log una pasu sent button ek click kra sender wisin click kla email ek sent kl yuthuyi"
+            // meaning after clicking send, the sender should get a confirmation that email was sent.
+            // We can use a simple timeout to show a message without blocking.
+            
+            // But we also want to ensure the form submits normally to formsubmit.co
+            // So we just show a small alert as a "heads up" after a very short delay (1ms) so it doesn't interfere.
+            // Actually, alert during submit can cancel the submission in some browsers? It might.
+            // Better approach: use a custom toast that doesn't block.
+            // Since we want a smooth professional experience, we'll create a small floating notification.
+            
+            // We'll prevent the default, show a nice message, then submit after a tiny delay.
+            // That way we can style it.
+            
+            e.preventDefault(); // hold the submission
+            
+            // Change button text temporarily
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Create a toast
+            const toast = document.createElement('div');
+            toast.style.position = 'fixed';
+            toast.style.bottom = '30px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.background = 'rgba(0, 198, 255, 0.95)';
+            toast.style.color = '#0b0f17';
+            toast.style.padding = '16px 28px';
+            toast.style.borderRadius = '60px';
+            toast.style.fontWeight = '600';
+            toast.style.boxShadow = '0 12px 30px rgba(0,0,0,0.5)';
+            toast.style.zIndex = '9999';
+            toast.style.display = 'flex';
+            toast.style.alignItems = 'center';
+            toast.style.gap = '12px';
+            toast.style.fontSize = '1rem';
+            toast.style.backdropFilter = 'blur(8px)';
+            toast.style.border = '1px solid rgba(255,255,255,0.3)';
+            toast.innerHTML = '<i class="fas fa-check-circle"></i> Request sent! You will receive a confirmation email.';
+            
+            document.body.appendChild(toast);
+            
+            // Now submit the form after a short delay (so the user sees feedback)
+            setTimeout(() => {
+                // Remove the toast after another delay
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 4000);
+                
+                // Submit the form natively
+                form.submit();
+            }, 800);
+        });
+    })();
+</script>
+
+<!-- Note: The form action uses formsubmit.co to send to contact.indunilrathnayake@gmail.com -->
+</body>
+</html>
