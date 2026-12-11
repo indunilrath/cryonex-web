@@ -407,26 +407,52 @@ footer{border-top:1px solid var(--line);padding:42px 0 30px}
  </div>
 </section>
 
+<!-- REVAMPED CONTACT SECTION -->
 <section class="section-pad section-border alt" id="contact">
  <div class="container">
-  <div class="contact-box">
+  <div class="contact-box" style="grid-template-columns:1fr 1fr; gap:50px;">
    <div>
-    <div class="eyebrow"><i></i>START A PROJECT</div>
-    <h2>Tell us what you <span>need.</span></h2>
-    <p>Send a short message with your package and a few details. We will reply with next steps and a written quotation.</p>
-    <div class="contact-links">
-     <a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp us ↗</a>
-     <a id="mailLink" href="#">Send us an email ↗</a>
-     <a href="project.html">View our projects ↗</a>
+    <div class="eyebrow"><i></i>DIRECT CONTACT</div>
+    <h2 style="font-size:clamp(36px,4.5vw,52px);line-height:1.05;">Make the <span>first move.</span></h2>
+    <p style="margin:16px 0 28px; max-width:440px;">Tell us what you have in mind. A focused brief is the first step towards a better digital experience.</p>
+    
+    <!-- Founder & Chairman -->
+    <div style="margin-bottom:28px; border-bottom:1px solid var(--line); padding-bottom:20px;">
+     <div style="font:9px var(--mono); letter-spacing:.12em; color:var(--red-b); margin-bottom:6px;">FOUNDER &amp; CHAIRMAN</div>
+     <div style="font:600 20px var(--heading); letter-spacing:-.03em; color:#fff;">Indunil Rathnayake</div>
+     <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+      <span style="font:9px var(--mono); color:#72727c; letter-spacing:.08em;">EMAIL</span>
+      <a href="mailto:contact.indunilrathnayake@gmail.com" style="color:#d4d4d8; font-size:13px; border-bottom:1px solid var(--line); padding-bottom:2px;">contact.indunilrathnayake@gmail.com</a>
+     </div>
+    </div>
+
+    <!-- WhatsApp Highlight -->
+    <div style="background:rgba(225,29,72,.08); border:1px solid rgba(225,29,72,.25); padding:20px; border-radius:2px; margin-bottom:24px;">
+     <div style="font:9px var(--mono); letter-spacing:.12em; color:var(--red-b); margin-bottom:6px;">WHATSAPP ONLY</div>
+     <p style="margin:0 0 14px; font-size:13px; color:#e4e4e7; line-height:1.6;">Message CRYONEX support on WhatsApp. All orders are handled via WhatsApp by our AI agents. Continue WhatsApp chat.</p>
+     <a href="https://wa.me/message/S4FRRKJOFJ5YK1" target="_blank" rel="noopener" class="button" style="width:100%; min-height:44px; font-size:12px; gap:10px;">Message Support <span>↗</span></a>
+    </div>
+
+    <!-- Location -->
+    <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#96969f;">
+     <span style="font:9px var(--mono); color:#72727c; letter-spacing:.08em;">LOCATION</span>
+     <span style="color:#d4d4d8;">Sri Lanka / Global</span>
     </div>
    </div>
-   <form id="contactForm">
-    <label>YOUR NAME<input name="name" required autocomplete="name"></label>
-    <label>PACKAGE<select name="package" id="pkgSelect"><option>Starter</option><option>Growth</option><option>Custom</option><option>Not sure yet</option></select></label>
-    <label>PROJECT DETAILS<textarea name="msg" required></textarea></label>
-    <button class="button" type="submit">Send on WhatsApp <span>→</span></button>
-    <div class="form-note" id="formNote"></div>
-   </form>
+
+   <!-- Right Column: Quick Contact Form -->
+   <div style="display:flex; flex-direction:column; justify-content:center;">
+    <div style="font:10px var(--mono); color:var(--red-b); letter-spacing:.12em; margin-bottom:16px; display:flex; align-items:center; gap:10px;">
+     <i style="width:20px; height:1px; background:var(--red); display:inline-block;"></i>QUICK MESSAGE
+    </div>
+    <form id="contactForm" style="gap:16px;">
+     <label>YOUR NAME<input name="name" required autocomplete="name" placeholder="e.g. John Perera"></label>
+     <label>PACKAGE<select name="package" id="pkgSelect"><option>Starter</option><option>Growth</option><option>Custom</option><option>Not sure yet</option></select></label>
+     <label>PROJECT DETAILS<textarea name="msg" required placeholder="Tell us about your project, goals, and timeline..."></textarea></label>
+     <button class="button" type="submit" style="min-height:50px;">Send on WhatsApp <span>→</span></button>
+     <div class="form-note" id="formNote"></div>
+    </form>
+   </div>
   </div>
  </div>
 </section>
@@ -441,21 +467,23 @@ footer{border-top:1px solid var(--line);padding:42px 0 30px}
 </div>
 
 <script>
-/* ===== EDIT THESE TWO LINES ===== */
+/* ===== UPDATED CONTACT DETAILS ===== */
 var WHATSAPP_NUMBER = "94XXXXXXXXX";   /* country code + number, no + or spaces */
-var EMAIL_ADDRESS   = "hello@cryonex.app";
+var EMAIL_ADDRESS   = "contact.indunilrathnayake@gmail.com";
+var WHATSAPP_DIRECT = "https://wa.me/message/S4FRRKJOFJ5YK1";
 /* ================================= */
 var nav=document.getElementById("nav"),tg=document.querySelector(".menu-toggle");
 tg.addEventListener("click",function(){var o=nav.classList.toggle("open");tg.setAttribute("aria-expanded",o)});
 nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");tg.setAttribute("aria-expanded","false")})});
-var wa="https://wa.me/"+WHATSAPP_NUMBER;
-document.getElementById("waLink").href=wa+"?text="+encodeURIComponent("Hi Cryonex, I’d like to discuss a website project.");
-document.getElementById("mailLink").href="mailto:"+EMAIL_ADDRESS+"?subject="+encodeURIComponent("Website project enquiry");
+
+// Update package selection from buttons
 document.querySelectorAll("[data-pkg]").forEach(function(a){a.addEventListener("click",function(){document.getElementById("pkgSelect").value=a.dataset.pkg})});
+
+// Contact form handler
 document.getElementById("contactForm").addEventListener("submit",function(e){
  e.preventDefault();var f=e.target;
  var t="Hi Cryonex, I’m "+f.name.value+". Package: "+f.package.value+". "+f.msg.value;
- window.open(wa+"?text="+encodeURIComponent(t),"_blank","noopener");
+ window.open(WHATSAPP_DIRECT+"?text="+encodeURIComponent(t),"_blank","noopener");
  document.getElementById("formNote").textContent="Opening WhatsApp with your message…";
 });
 </script>
